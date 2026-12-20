@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Savings Calculator | SoloPilot AI</title><meta name="description" content="Estimate the potential time and labor value saved by automating a repetitive business task."><link rel="stylesheet" href="/styles.css"></head><body>
+<header class="nav wrap"><a class="brand" href="/">SoloPilot<span>AI</span></a><nav><a href="/">Home</a><a href="/guides/first-ai-workflow.html">Guides</a></nav></header>
+<main class="wrap page"><div class="eyebrow">FREE BUSINESS TOOL</div><h1>AI Savings Calculator</h1><p>Estimate how much time a workflow could save. This is a planning estimate, not a promise of actual savings. Enter realistic figures and validate them with a small test.</p>
+<div class="toolbox">
+<div class="field"><label for="tasks">How many times do you do this task each week?</label><input id="tasks" type="number" min="0" value="10"></div>
+<div class="field"><label for="before">Minutes per task before automation</label><input id="before" type="number" min="0" value="20"></div>
+<div class="field"><label for="after">Minutes per task after automation (including review)</label><input id="after" type="number" min="0" value="8"></div>
+<div class="field"><label for="rate">Estimated value of one working hour (USD)</label><input id="rate" type="number" min="0" step="0.5" value="20"></div>
+<div class="result" aria-live="polite"><div class="small">Estimated time saved per month</div><strong id="hours">8.7 hours</strong><p id="money" class="small">Estimated monthly time value: $173.33</p></div>
+<p class="small">Calculation assumes 4.33 weeks per month. It excludes software costs, setup time, errors and the cost of human review. Your actual result may be lower or zero.</p>
+</div>
+<h2>How to use the estimate</h2><ol><li>Track the task for one normal week.</li><li>Test an AI-assisted version on low-risk work.</li><li>Measure the total time, including checking and corrections.</li><li>Keep the workflow only if quality remains acceptable and the net benefit is positive.</li></ol>
+<div class="notice">Do not put confidential customer, financial, medical or employer data into an AI service unless you are authorised and have checked its data-use terms.</div>
+</main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/">SoloPilot<span>AI</span></a><div class="footlinks"><a href="/affiliate-disclosure.html">Disclosure</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div></div></footer>
+<script>
+const ids=['tasks','before','after','rate'];function calc(){const [n,b,a,r]=ids.map(x=>Math.max(0,Number(document.getElementById(x).value)||0));const hrs=Math.max(0,(b-a)*n*4.33/60);document.getElementById('hours').textContent=hrs.toFixed(1)+' hours';document.getElementById('money').textContent='Estimated monthly time value: $'+(hrs*r).toFixed(2)}ids.forEach(x=>document.getElementById(x).addEventListener('input',calc));calc();
+</script></body></html>
